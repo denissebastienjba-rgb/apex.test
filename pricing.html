@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pricing — Apex Global Contact Solutions</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#10233D;
+    --paper:#F4F6F5;
+    --gold:#B8935A;
+    --teal:#1F7A72;
+    --slate:#5B6472;
+    --charcoal:#1A2330;
+    --line:#DCE1E0;
+    --white:#FFFFFF;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--charcoal);
+    font-family:'Inter',sans-serif;
+    font-size:16px;
+    line-height:1.6;
+  }
+  h1,h2,h3,.display{
+    font-family:'Space Grotesk',sans-serif;
+    color:var(--ink);
+    font-weight:600;
+    letter-spacing:-0.01em;
+  }
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 32px;}
+  section{padding:96px 0;}
+  @media (max-width:720px){
+    section{padding:56px 0;}
+    .wrap{padding:0 20px;}
+  }
+
+  a:focus-visible, button:focus-visible{outline:2px solid var(--teal);outline-offset:3px;}
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
+  }
+
+  /* NAV */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(244,246,245,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0;}
+  .brand{
+    display:flex;align-items:center;gap:10px;
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;font-size:18px;color:var(--ink);
+  }
+  .brand-mark{
+    display:flex;align-items:center;justify-content:center;
+    width:34px;height:34px;flex-shrink:0;
+  }
+  .brand-mark svg{width:100%;height:100%;display:block;}
+  .nav-links{display:flex;gap:32px;align-items:center;}
+  .nav-links a{font-size:14px;font-weight:500;color:var(--slate);transition:color .15s;}
+  .nav-links a:hover{color:var(--ink);}
+  .nav-links a.active{color:var(--ink);font-weight:600;}
+  .nav-cta{
+    background:var(--ink);color:var(--white)!important;
+    padding:10px 20px;border-radius:4px;font-size:14px;font-weight:600;
+    transition:background .15s;
+  }
+  .nav-cta:hover{background:var(--teal);}
+  .nav-toggle{display:none;background:none;border:none;cursor:pointer;color:var(--ink);}
+  @media (max-width:860px){
+    .nav-links{
+      position:absolute;top:100%;left:0;right:0;
+      background:var(--white);flex-direction:column;
+      align-items:flex-start;gap:0;
+      border-bottom:1px solid var(--line);
+      max-height:0;overflow:hidden;transition:max-height .25s ease;
+    }
+    .nav-links.open{max-height:400px;}
+    .nav-links a{padding:16px 20px;width:100%;border-bottom:1px solid var(--line);}
+    .nav-links .nav-cta{margin:16px 20px;text-align:center;}
+    .nav-toggle{display:block;}
+  }
+
+  .btn-primary{
+    background:var(--ink);color:var(--white);
+    padding:14px 26px;border-radius:4px;font-weight:600;font-size:15px;
+    transition:background .15s, transform .15s;
+    display:inline-block;text-align:center;
+  }
+  .btn-primary:hover{background:var(--teal);transform:translateY(-1px);}
+  .btn-secondary{
+    border:1px solid var(--line);color:var(--ink);
+    padding:14px 26px;border-radius:4px;font-weight:600;font-size:15px;
+    transition:border-color .15s;display:inline-block;text-align:center;
+  }
+  .btn-secondary:hover{border-color:var(--ink);}
+
+  /* PAGE HEADER */
+  .page-header{padding:72px 0 0 0;text-align:center;}
+  .page-header h1{font-size:46px;line-height:1.1;margin:0 auto 16px;max-width:680px;}
+  .page-header p{font-size:17px;color:var(--slate);max-width:520px;margin:0 auto;}
+  @media (max-width:720px){.page-header h1{font-size:32px;}}
+
+  .pricing-flag{
+    display:inline-block;font-size:12px;color:var(--gold);
+    background:rgba(184,147,90,0.1);border:1px solid rgba(184,147,90,0.3);
+    padding:4px 12px;border-radius:100px;margin-bottom:20px;
+  }
+
+  /* PRICING GRID */
+  .pricing-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
+    align-items:stretch;
+  }
+  @media (max-width:900px){.pricing-grid{grid-template-columns:1fr;max-width:420px;margin:0 auto;}}
+
+  .price-card{
+    background:var(--white);border:1px solid var(--line);
+    border-radius:14px;padding:36px 32px;
+    display:flex;flex-direction:column;
+  }
+  .price-card.featured{
+    background:var(--ink);color:var(--white);border-color:var(--ink);
+    position:relative;transform:translateY(-8px);
+  }
+  @media (max-width:900px){.price-card.featured{transform:none;}}
+  .price-badge{
+    position:absolute;top:-12px;left:50%;transform:translateX(-50%);
+    background:var(--gold);color:var(--white);
+    font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+    padding:5px 14px;border-radius:100px;
+  }
+  .price-tier{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--slate);margin-bottom:10px;}
+  .price-card.featured .price-tier{color:rgba(255,255,255,0.6);}
+  .price-amount{
+    font-family:'IBM Plex Mono',monospace;font-size:38px;color:var(--ink);
+    margin-bottom:4px;
+  }
+  .price-card.featured .price-amount{color:var(--white);}
+  .price-amount span{font-size:14px;font-weight:400;color:var(--slate);}
+  .price-card.featured .price-amount span{color:rgba(255,255,255,0.55);}
+  .price-desc{font-size:14px;color:var(--slate);margin-bottom:24px;}
+  .price-card.featured .price-desc{color:rgba(255,255,255,0.65);}
+  .price-features{list-style:none;margin-bottom:28px;flex-grow:1;}
+  .price-features li{
+    display:flex;align-items:flex-start;gap:10px;
+    font-size:14.5px;padding:9px 0;
+    border-top:1px solid var(--line);
+  }
+  .price-card.featured .price-features li{border-top:1px solid rgba(255,255,255,0.12);}
+  .price-features li:first-child{border-top:none;}
+  .price-features svg{width:16px;height:16px;flex-shrink:0;margin-top:3px;color:var(--teal);}
+  .price-card.featured .price-features svg{color:var(--gold);}
+  .price-card .btn-primary{background:var(--ink);color:var(--white);}
+  .price-card.featured .btn-primary{background:var(--white);color:var(--ink);}
+  .price-card.featured .btn-primary:hover{background:var(--gold);color:var(--white);}
+
+  /* QUOTE CTA */
+  .quote-band{
+    background:linear-gradient(120deg,var(--teal),var(--ink));
+    border-radius:14px;padding:56px 48px;
+    display:flex;align-items:center;justify-content:space-between;
+    gap:32px;flex-wrap:wrap;color:var(--white);
+  }
+  .quote-band h2{color:var(--white);font-size:28px;max-width:440px;}
+  .quote-band p{color:rgba(255,255,255,0.75);font-size:15px;max-width:440px;margin-top:8px;}
+  .quote-band .btn-primary{background:var(--white);color:var(--ink);}
+  .quote-band .btn-primary:hover{background:var(--gold);color:var(--white);}
+
+  /* FAQ */
+  .section-head{max-width:600px;margin-bottom:48px;}
+  .section-head h2{font-size:34px;margin-bottom:12px;}
+  .section-head p{color:var(--slate);font-size:16px;}
+  .faq-list{max-width:760px;}
+  .faq-item{
+    border-top:1px solid var(--line);padding:24px 0;
+  }
+  .faq-item:last-child{border-bottom:1px solid var(--line);}
+  .faq-item h3{font-size:16px;margin-bottom:8px;}
+  .faq-item p{font-size:14.5px;color:var(--slate);}
+
+  /* FOOTER (shared) */
+  footer{border-top:1px solid var(--line);padding:48px 0 32px;}
+  .footer-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:32px;margin-bottom:32px;}
+  .footer-col h4{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--slate);margin-bottom:14px;}
+  .footer-col a{display:block;font-size:14.5px;color:var(--ink);margin-bottom:8px;}
+  .footer-col a:hover{color:var(--teal);}
+  .footer-bottom{
+    font-size:13px;color:var(--slate);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
+    border-top:1px solid var(--line);padding-top:20px;
+  }
+
+  .test-banner{
+    background:var(--gold);color:var(--ink);text-align:center;
+    font-size:13px;font-weight:600;padding:8px 16px;
+  }
+</style>
+</head>
+<body>
+
+<div class="test-banner">TEST BUILD — placeholder content for review. Prices shown are illustrative, not final.</div>
+
+<header>
+  <div class="wrap">
+    <nav>
+      <a href="index.html" class="brand">
+        <div class="brand-mark">
+          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+            <path d="M24 16 L32 8 L40 16" fill="none" stroke="#1F7A72" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="32" y="46" text-anchor="middle" style="font-family:'Space Grotesk',sans-serif;font-weight:700;" font-size="26" fill="#10233D">AG</text>
+          </svg>
+        </div>
+        Apex Global Contact Solutions
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html#services">Services</a>
+        <a href="index.html#industries">Industries</a>
+        <a href="index.html#why-us">Why Us</a>
+        <a href="index.html#testimonials">Testimonials</a>
+        <a href="pricing.html" class="active">Pricing</a>
+        <a href="contact.html">Contact</a>
+        <a href="contact.html" class="nav-cta">Get a Free Consultation</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<section class="page-header">
+  <div class="wrap">
+    <span class="pricing-flag">Illustrative pricing — confirm final rates before publishing</span>
+    <h1>Simple pricing that scales with your team.</h1>
+    <p>Every engagement is different, so these tiers are a starting point. Final pricing depends on volume, channels, and languages needed.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="pricing-grid">
+
+      <div class="price-card">
+        <div class="price-tier">Starter</div>
+        <div class="price-amount">$X<span>/agent/month</span></div>
+        <p class="price-desc">For small teams testing outsourced support for the first time.</p>
+        <ul class="price-features">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> 1 dedicated agent</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Email &amp; chat support</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Business-hours coverage</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> English + 1 language</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Monthly performance report</li>
+        </ul>
+        <a href="contact.html" class="btn-primary">Get a Quote</a>
+      </div>
+
+      <div class="price-card featured">
+        <div class="price-badge">Most Popular</div>
+        <div class="price-tier">Growth</div>
+        <div class="price-amount">$X<span>/agent/month</span></div>
+        <p class="price-desc">For growing businesses needing full-channel, round-the-clock coverage.</p>
+        <ul class="price-features">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> 2&ndash;10 dedicated agents</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Phone, email, chat &amp; social</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> 24/7 coverage</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> English, French &amp; Spanish</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Dedicated account manager</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Weekly performance report</li>
+        </ul>
+        <a href="contact.html" class="btn-primary">Get a Quote</a>
+      </div>
+
+      <div class="price-card">
+        <div class="price-tier">Enterprise</div>
+        <div class="price-amount">Custom</div>
+        <p class="price-desc">For larger operations needing tailored workflows and volume pricing.</p>
+        <ul class="price-features">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> 10+ dedicated agents</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> All channels + custom integrations</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> 24/7 coverage, priority SLA</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Multi-language, custom mix</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Onsite-style training program</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Real-time analytics dashboard</li>
+        </ul>
+        <a href="contact.html" class="btn-primary">Talk to Sales</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0;">
+  <div class="wrap">
+    <div class="quote-band">
+      <div>
+        <h2>Not sure which tier fits?</h2>
+        <p>Tell us your volume, channels, and languages needed — we'll put together a custom quote within one business day.</p>
+      </div>
+      <a href="contact.html" class="btn-primary">Request a Custom Quote</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Pricing questions</h2>
+      <p>A few things clients typically ask before getting started.</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <h3>What determines the final price?</h3>
+        <p>Call/message volume, number of channels supported, languages required, and hours of coverage all factor into the final rate per agent.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Is there a minimum commitment?</h3>
+        <p>Most engagements start with a 3-month pilot period so both sides can validate fit before a longer-term agreement.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Are setup or onboarding fees included?</h3>
+        <p>Onboarding, initial agent training, and knowledge-base setup are included in every tier at no extra cost.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Can I change tiers later?</h3>
+        <p>Yes. You can scale agent count or add channels/languages as your needs grow, with pricing adjusted accordingly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="index.html#">About</a>
+        <a href="index.html#">Mission &amp; Values</a>
+        <a href="index.html#">Careers</a>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="index.html#services">Customer Support</a>
+        <a href="index.html#services">Technical Support</a>
+        <a href="index.html#services">Lead Generation</a>
+      </div>
+      <div class="footer-col">
+        <h4>Industries</h4>
+        <a href="index.html#industries">Healthcare</a>
+        <a href="index.html#industries">E-commerce</a>
+        <a href="index.html#industries">Finance</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="mailto:hello@apexglobalcontact.com">hello@apexglobalcontact.com</a>
+        <a href="contact.html">Book a Call</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Apex Global Contact Solutions LLC. Placeholder site for review.</span>
+      <span>Connecting businesses with exceptional customer experiences.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('navToggle').addEventListener('click', function(){
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+</script>
+
+</body>
+</html>

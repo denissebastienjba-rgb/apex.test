@@ -180,10 +180,16 @@
   .service-card{
     background:var(--white);padding:32px 28px;
     transition:background .15s;
+    display:block;
   }
   .service-card:hover{background:#FBFAF7;}
+  .service-card:hover .card-link{color:var(--teal);}
   .service-card h3{font-size:19px;margin-bottom:10px;}
-  .service-card p{color:var(--slate);font-size:14.5px;}
+  .service-card p{color:var(--slate);font-size:14.5px;margin-bottom:14px;}
+  .card-link{
+    font-size:13.5px;font-weight:600;color:var(--ink);
+    transition:color .15s;
+  }
 
   /* INDUSTRIES */
   .industries-row{
@@ -194,7 +200,9 @@
     padding:14px 22px;border-radius:100px;
     font-size:14.5px;font-weight:500;color:var(--ink);
     display:flex;align-items:center;gap:10px;
+    transition:border-color .15s, color .15s;
   }
+  .industry-chip:hover{border-color:var(--teal);color:var(--teal);}
   .industry-chip svg{
     width:18px;height:18px;flex-shrink:0;color:var(--teal);
   }
@@ -354,30 +362,36 @@
       <p>Six core services covering the full customer contact lifecycle &mdash; from first ring to closed ticket.</p>
     </div>
     <div class="services-grid">
-      <div class="service-card">
+      <a href="customer-support.html" class="service-card">
         <h3>Customer Support</h3>
         <p>Live phone, chat, and email support handled by trained agents representing your brand.</p>
-      </div>
-      <div class="service-card">
+        <span class="card-link">Learn more &rarr;</span>
+      </a>
+      <a href="technical-support.html" class="service-card">
         <h3>Technical Support</h3>
         <p>Tier 1 &amp; 2 troubleshooting, ticket escalation, and product walkthroughs.</p>
-      </div>
-      <div class="service-card">
+        <span class="card-link">Learn more &rarr;</span>
+      </a>
+      <a href="appointment-setting.html" class="service-card">
         <h3>Appointment Setting</h3>
         <p>Calendar management and confirmations that keep your sales pipeline moving.</p>
-      </div>
-      <div class="service-card">
+        <span class="card-link">Learn more &rarr;</span>
+      </a>
+      <a href="lead-generation.html" class="service-card">
         <h3>Lead Generation</h3>
         <p>Outbound calling and qualification campaigns built around your ideal customer profile.</p>
-      </div>
-      <div class="service-card">
+        <span class="card-link">Learn more &rarr;</span>
+      </a>
+      <a href="virtual-receptionist.html" class="service-card">
         <h3>Virtual Receptionist</h3>
         <p>Professional call answering and routing so no client interaction goes missed.</p>
-      </div>
-      <div class="service-card">
+        <span class="card-link">Learn more &rarr;</span>
+      </a>
+      <a href="live-chat-email.html" class="service-card">
         <h3>Live Chat &amp; Email</h3>
         <p>Real-time chat coverage and email support across your website and helpdesk.</p>
-      </div>
+        <span class="card-link">Learn more &rarr;</span>
+      </a>
     </div>
   </div>
 </section>
@@ -389,12 +403,12 @@
       <p>Sector-specific training so agents speak your customers' language, not a generic script.</p>
     </div>
     <div class="industries-row">
-      <div class="industry-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v6M9 6h6"/><rect x="4" y="9" width="16" height="12" rx="2"/><path d="M9 21v-4a3 3 0 0 1 6 0v4"/></svg> Healthcare</div>
-      <div class="industry-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9.5" cy="19.5" r="1.5"/><circle cx="17.5" cy="19.5" r="1.5"/></svg> E-commerce</div>
-      <div class="industry-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 7.9 8 9 4.5-1.1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg> Insurance</div>
-      <div class="industry-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg> Real Estate</div>
-      <div class="industry-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5a2.5 2.5 0 0 1 2.5-1h.5a2 2 0 1 1 0 4h-1a2 2 0 1 0 0 4h.5a2.5 2.5 0 0 0 2.5-1"/></svg> Finance</div>
-      <div class="industry-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9 12 4l10 5-10 5z"/><path d="M6 11.5V17c0 1.5 2.5 3 6 3s6-1.5 6-3v-5.5"/><path d="M22 9v6"/></svg> Education</div>
+      <a href="healthcare.html" class="industry-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v6M9 6h6"/><rect x="4" y="9" width="16" height="12" rx="2"/><path d="M9 21v-4a3 3 0 0 1 6 0v4"/></svg> Healthcare</a>
+      <a href="ecommerce.html" class="industry-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9.5" cy="19.5" r="1.5"/><circle cx="17.5" cy="19.5" r="1.5"/></svg> E-commerce</a>
+      <a href="insurance.html" class="industry-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 7.9 8 9 4.5-1.1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg> Insurance</a>
+      <a href="real-estate.html" class="industry-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg> Real Estate</a>
+      <a href="finance.html" class="industry-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5a2.5 2.5 0 0 1 2.5-1h.5a2 2 0 1 1 0 4h-1a2 2 0 1 0 0 4h.5a2.5 2.5 0 0 0 2.5-1"/></svg> Finance</a>
+      <a href="education.html" class="industry-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9 12 4l10 5-10 5z"/><path d="M6 11.5V17c0 1.5 2.5 3 6 3s6-1.5 6-3v-5.5"/><path d="M22 9v6"/></svg> Education</a>
     </div>
   </div>
 </section>
