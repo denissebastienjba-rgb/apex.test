@@ -8,173 +8,58 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-
-<style>
-  :root{
-    --ink:#10233D;
-    --paper:#F4F6F5;
-    --gold:#B8935A;
-    --teal:#1F7A72;
-    --slate:#5B6472;
-    --charcoal:#1A2330;
-    --line:#DCE1E0;
-    --white:#FFFFFF;
-  }
-  *{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    background:var(--paper);
-    color:var(--charcoal);
-    font-family:'Inter',sans-serif;
-    font-size:16px;
-    line-height:1.6;
-  }
-  h1,h2,h3,.display{
-    font-family:'Space Grotesk',sans-serif;
-    color:var(--ink);
-    font-weight:600;
-    letter-spacing:-0.01em;
-  }
-  .mono{font-family:'IBM Plex Mono',monospace;}
-  a{color:inherit;text-decoration:none;}
-  img{max-width:100%;display:block;}
-  .wrap{max-width:1160px;margin:0 auto;padding:0 32px;}
-  section{padding:80px 0;}
-  @media (max-width:720px){
-    section{padding:52px 0;}
-    .wrap{padding:0 20px;}
-  }
-
-  a:focus-visible, button:focus-visible{outline:2px solid var(--teal);outline-offset:3px;}
-  @media (prefers-reduced-motion: reduce){
-    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
-  }
-
-  header{
-    position:sticky;top:0;z-index:50;
-    background:rgba(244,246,245,0.92);
-    backdrop-filter:blur(8px);
-    border-bottom:1px solid var(--line);
-  }
-  nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0;}
-  .brand{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:18px;color:var(--ink);}
-  .brand-mark{display:flex;align-items:center;justify-content:center;width:34px;height:34px;flex-shrink:0;}
-  .brand-mark svg{width:100%;height:100%;display:block;}
-  .nav-links{display:flex;gap:32px;align-items:center;}
-  .nav-links a{font-size:14px;font-weight:500;color:var(--slate);transition:color .15s;}
-  .nav-links a:hover{color:var(--ink);}
-  .nav-cta{background:var(--ink);color:var(--white)!important;padding:10px 20px;border-radius:4px;font-size:14px;font-weight:600;transition:background .15s;}
-  .nav-cta:hover{background:var(--teal);}
-  .nav-toggle{display:none;background:none;border:none;cursor:pointer;color:var(--ink);}
-  @media (max-width:860px){
-    .nav-links{position:absolute;top:100%;left:0;right:0;background:var(--white);flex-direction:column;align-items:flex-start;gap:0;border-bottom:1px solid var(--line);max-height:0;overflow:hidden;transition:max-height .25s ease;}
-    .nav-links.open{max-height:420px;}
-    .nav-links a{padding:16px 20px;width:100%;border-bottom:1px solid var(--line);}
-    .nav-links .nav-cta{margin:16px 20px;text-align:center;}
-    .nav-toggle{display:block;}
-  }
-
-  .btn-primary{background:var(--ink);color:var(--white);padding:14px 26px;border-radius:4px;font-weight:600;font-size:15px;transition:background .15s, transform .15s;display:inline-block;}
-  .btn-primary:hover{background:var(--teal);transform:translateY(-1px);}
-  .btn-secondary{border:1px solid var(--line);color:var(--ink);padding:14px 26px;border-radius:4px;font-weight:600;font-size:15px;transition:border-color .15s;display:inline-block;}
-  .btn-secondary:hover{border-color:var(--ink);}
-
-  .breadcrumb{padding:24px 0 0;font-size:13px;color:var(--slate);}
-  .breadcrumb a:hover{color:var(--teal);}
-  .breadcrumb span{margin:0 6px;color:var(--line);}
-  .breadcrumb .current{color:var(--ink);font-weight:500;}
-
-  .detail-hero{padding:32px 0 64px;}
-  .detail-icon{
-    width:56px;height:56px;border-radius:14px;
-    background:var(--white);border:1px solid var(--line);
-    display:flex;align-items:center;justify-content:center;
-    margin-bottom:24px;
-  }
-  .detail-icon svg{width:26px;height:26px;color:var(--teal);}
-  .detail-hero h1{font-size:42px;line-height:1.1;max-width:640px;margin-bottom:14px;}
-  .detail-tagline{font-size:18px;color:var(--teal);font-weight:500;margin-bottom:18px;}
-  .detail-intro{font-size:16px;color:var(--slate);max-width:600px;margin-bottom:28px;}
-  @media (max-width:720px){.detail-hero h1{font-size:30px;}}
-
-  .section-head{max-width:600px;margin-bottom:40px;}
-  .section-head h2{font-size:30px;margin-bottom:10px;}
-  .section-head p{color:var(--slate);font-size:15.5px;}
-
-  .feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;}
-  @media (max-width:640px){.feature-grid{grid-template-columns:1fr;}}
-  .feature-item{background:var(--white);padding:22px 26px;display:flex;align-items:flex-start;gap:14px;}
-  .feature-item svg{width:18px;height:18px;color:var(--teal);flex-shrink:0;margin-top:3px;}
-  .feature-item p{font-size:15px;color:var(--charcoal);}
-
-  .related-row{display:flex;flex-wrap:wrap;gap:10px;}
-  .related-chip{border:1px solid var(--line);background:var(--white);padding:10px 18px;border-radius:100px;font-size:13.5px;font-weight:500;color:var(--ink);transition:border-color .15s;}
-  .related-chip:hover{border-color:var(--teal);color:var(--teal);}
-
-  .cta-band{background:linear-gradient(120deg,var(--teal),var(--ink));border-radius:14px;padding:48px 44px;display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;color:var(--white);}
-  .cta-band h2{color:var(--white);font-size:26px;max-width:420px;}
-  .cta-band .btn-primary{background:var(--white);color:var(--ink);}
-  .cta-band .btn-primary:hover{background:var(--gold);color:var(--white);}
-
-  footer{border-top:1px solid var(--line);padding:48px 0 32px;}
-  .footer-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:32px;margin-bottom:32px;}
-  .footer-col h4{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--slate);margin-bottom:14px;}
-  .footer-col a{display:block;font-size:14.5px;color:var(--ink);margin-bottom:8px;}
-  .footer-col a:hover{color:var(--teal);}
-  .footer-bottom{font-size:13px;color:var(--slate);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid var(--line);padding-top:20px;}
-
-  .test-banner{background:var(--gold);color:var(--ink);text-align:center;font-size:13px;font-weight:600;padding:8px 16px;}
-</style>
-
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-
 <div class="test-banner">TEST BUILD — placeholder content for review. Not for public deployment.</div>
 
 <header>
   <div class="wrap">
     <nav>
-      <a href="index.html" class="brand">
-        <div class="brand-mark"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-            <path d="M24 16 L32 8 L40 16" fill="none" stroke="#1F7A72" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <text x="32" y="46" text-anchor="middle" style="font-family:'Space Grotesk',sans-serif;font-weight:700;" font-size="26" fill="#10233D">AG</text>
-          </svg></div>
-        Apex Global Contact Solutions
+      <a href="index.html" class="brand " aria-label="Apex Global Contact Solutions — Home">
+        <span class="brand-mark"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs><linearGradient id="agg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16314F"/><stop offset="1" stop-color="#0B1A2E"/></linearGradient></defs>
+  <rect width="64" height="64" rx="15" fill="url(#agg)"/>
+  <path d="M20 21 L32 11 L44 21" fill="none" stroke="#2FA396" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="32" y="47" text-anchor="middle" font-family="Space Grotesk, Arial, sans-serif" font-weight="700" font-size="24" letter-spacing="-0.5" fill="#FFFFFF">AG</text>
+  <rect x="22" y="52" width="20" height="2.6" rx="1.3" fill="#B8935A"/>
+</svg></span>
+        <span class="brand-text"><span class="brand-name">Apex Global</span><span class="brand-sub">Contact Solutions</span></span>
       </a>
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
       <div class="nav-links" id="navLinks">
-        <a href="index.html#services">Services</a>
-        <a href="index.html#industries">Industries</a>
-        <a href="index.html#why-us">Why Us</a>
-        <a href="index.html#testimonials">Testimonials</a>
-        <a href="pricing.html">Pricing</a>
+        <a href="services.html" class="active" aria-current="page">Services</a>
+        <a href="why-us.html">Why Us</a>
+        <a href="testimonials.html">Testimonials</a>
         <a href="contact.html">Contact</a>
         <a href="contact.html" class="nav-cta">Get a Free Consultation</a>
-
       </div>
     </nav>
   </div>
 </header>
 
-<div class="wrap">
-  <div class="breadcrumb">
-    <a href="index.html">Home</a><span>/</span>
-    <a href="index.html#industries">Industries</a><span>/</span>
-    <span class="current">Insurance</span>
-  </div>
-</div>
-
-<section class="detail-hero">
-  <div class="wrap">
-    <div class="detail-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 7.9 8 9 4.5-1.1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div>
+<section class="page-hero" style="background-image:url('https://images.pexels.com/photos/7731331/pexels-photo-7731331.jpeg?auto=compress&cs=tinysrgb&w=2000');">
+  <div class="page-hero-overlay"></div>
+  <div class="wrap page-hero-inner">
+    <div class="breadcrumb"><a href="index.html">Home</a><span class="sep">/</span><a href="services.html#industries">Industries</a><span class="sep">/</span><span class="current">Insurance</span></div>
+    <span class="eyebrow">Industry</span>
     <h1>Insurance</h1>
-    <div class="detail-tagline">Clear, accurate answers on complex policies.</div>
-    <p class="detail-intro">Insurance customers need patient, accurate guidance through policies and claims. Our agents are trained to explain coverage clearly and escalate claims-related issues appropriately.</p>
-    <a href="contact.html" class="btn-primary">Get a Free Consultation</a>
+    <p>Clear, accurate answers on complex policies.</p>
   </div>
 </section>
 
-<section style="padding-top:0;">
+<section>
+  <div class="wrap split">
+    <div>
+      <h2 class="split-title">Overview</h2>
+      <p class="split-text">Insurance customers need patient, accurate guidance through policies and claims. Our agents are trained to explain coverage clearly and escalate claims-related issues appropriately.</p>
+      <a href="contact.html" class="btn-primary">Get a Free Consultation</a>
+    </div>
+    <div class="split-photo"><img src="https://images.pexels.com/photos/7731331/pexels-photo-7731331.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Insurance" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="tight-top">
   <div class="wrap">
     <div class="section-head">
       <h2>Common needs we support</h2>
@@ -191,11 +76,9 @@
   </div>
 </section>
 
-<section style="padding-top:0;">
+<section class="tight-top">
   <div class="wrap">
-    <div class="section-head">
-      <h2>Other industries we serve</h2>
-    </div>
+    <div class="section-head"><h2>Other industries we serve</h2></div>
     <div class="related-row">
       <a href="healthcare.html" class="related-chip">Healthcare</a>
       <a href="ecommerce.html" class="related-chip">E-commerce</a>
@@ -206,11 +89,11 @@
   </div>
 </section>
 
-<section style="padding-top:0;">
+<section class="cta-section">
   <div class="wrap">
     <div class="cta-band">
       <h2>Ready to get started with Insurance?</h2>
-      <a href="contact.html" class="btn-primary">Get a Free Consultation</a>
+      <a href="contact.html" class="btn-primary btn-light">Get a Free Consultation</a>
     </div>
   </div>
 </section>
@@ -218,23 +101,38 @@
 <footer>
   <div class="wrap">
     <div class="footer-grid">
+      <div class="footer-col footer-brand">
+        <a href="index.html" class="brand brand-footer" aria-label="Apex Global Contact Solutions — Home">
+        <span class="brand-mark"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs><linearGradient id="agg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16314F"/><stop offset="1" stop-color="#0B1A2E"/></linearGradient></defs>
+  <rect width="64" height="64" rx="15" fill="url(#agg)"/>
+  <path d="M20 21 L32 11 L44 21" fill="none" stroke="#2FA396" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="32" y="47" text-anchor="middle" font-family="Space Grotesk, Arial, sans-serif" font-weight="700" font-size="24" letter-spacing="-0.5" fill="#FFFFFF">AG</text>
+  <rect x="22" y="52" width="20" height="2.6" rx="1.3" fill="#B8935A"/>
+</svg></span>
+        <span class="brand-text"><span class="brand-name">Apex Global</span><span class="brand-sub">Contact Solutions</span></span>
+      </a>
+        <p>Multilingual customer contact, bookkeeping, and interpretation for growing businesses.</p>
+      </div>
       <div class="footer-col">
         <h4>Company</h4>
-        <a href="index.html#">About</a>
-        <a href="index.html#">Mission &amp; Values</a>
-        <a href="index.html#">Careers</a>
+        <a href="why-us.html">Why Us</a>
+        <a href="testimonials.html">Testimonials</a>
+        <a href="contact.html">Contact</a>
       </div>
       <div class="footer-col">
         <h4>Services</h4>
         <a href="customer-support.html">Customer Support</a>
-        <a href="technical-support.html">Technical Support</a>
-        <a href="lead-generation.html">Lead Generation</a>
+        <a href="bookkeeping.html">Bookkeeping</a>
+        <a href="interpretation.html">Interpretation</a>
+        <a href="services.html">All services</a>
       </div>
       <div class="footer-col">
         <h4>Industries</h4>
         <a href="healthcare.html">Healthcare</a>
         <a href="ecommerce.html">E-commerce</a>
         <a href="finance.html">Finance</a>
+        <a href="services.html#industries">All industries</a>
       </div>
       <div class="footer-col">
         <h4>Contact</h4>
@@ -244,15 +142,20 @@
     </div>
     <div class="footer-bottom">
       <span>&copy; 2026 Apex Global Contact Solutions LLC. Placeholder site for review.</span>
-      <span>Connecting businesses with exceptional customer experiences.</span>
+      <span>Photos: Pexels (free license).</span>
     </div>
   </div>
 </footer>
 
 <script>
-  document.getElementById('navToggle').addEventListener('click', function(){
-    document.getElementById('navLinks').classList.toggle('open');
-  });
+  (function(){
+    var t = document.getElementById('navToggle'), l = document.getElementById('navLinks');
+    t.addEventListener('click', function(){
+      var open = l.classList.toggle('open');
+      t.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  })();
+
 </script>
 
 </body>

@@ -3,228 +3,46 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Get a free consultation with Apex Global Contact Solutions.">
 <title>Contact — Apex Global Contact Solutions</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --ink:#10233D;
-    --paper:#F4F6F5;
-    --gold:#B8935A;
-    --teal:#1F7A72;
-    --slate:#5B6472;
-    --charcoal:#1A2330;
-    --line:#DCE1E0;
-    --white:#FFFFFF;
-  }
-  *{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    background:var(--paper);
-    color:var(--charcoal);
-    font-family:'Inter',sans-serif;
-    font-size:16px;
-    line-height:1.6;
-  }
-  h1,h2,h3,.display{
-    font-family:'Space Grotesk',sans-serif;
-    color:var(--ink);
-    font-weight:600;
-    letter-spacing:-0.01em;
-  }
-  .mono{font-family:'IBM Plex Mono',monospace;}
-  a{color:inherit;text-decoration:none;}
-  img{max-width:100%;display:block;}
-  .wrap{max-width:1160px;margin:0 auto;padding:0 32px;}
-  section{padding:96px 0;}
-  @media (max-width:720px){
-    section{padding:56px 0;}
-    .wrap{padding:0 20px;}
-  }
-
-  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible{
-    outline:2px solid var(--teal);outline-offset:3px;
-  }
-  @media (prefers-reduced-motion: reduce){
-    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
-  }
-
-  /* NAV */
-  header{
-    position:sticky;top:0;z-index:50;
-    background:rgba(244,246,245,0.92);
-    backdrop-filter:blur(8px);
-    border-bottom:1px solid var(--line);
-  }
-  nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0;}
-  .brand{
-    display:flex;align-items:center;gap:10px;
-    font-family:'Space Grotesk',sans-serif;
-    font-weight:700;font-size:18px;color:var(--ink);
-  }
-  .brand-mark{
-    display:flex;align-items:center;justify-content:center;
-    width:34px;height:34px;flex-shrink:0;
-  }
-  .brand-mark svg{width:100%;height:100%;display:block;}
-  .nav-links{display:flex;gap:32px;align-items:center;}
-  .nav-links a{font-size:14px;font-weight:500;color:var(--slate);transition:color .15s;}
-  .nav-links a:hover{color:var(--ink);}
-  .nav-links a.active{color:var(--ink);font-weight:600;}
-  .nav-cta{
-    background:var(--ink);color:var(--white)!important;
-    padding:10px 20px;border-radius:4px;font-size:14px;font-weight:600;
-    transition:background .15s;
-  }
-  .nav-cta:hover{background:var(--teal);}
-  .nav-toggle{display:none;background:none;border:none;cursor:pointer;color:var(--ink);}
-  @media (max-width:860px){
-    .nav-links{
-      position:absolute;top:100%;left:0;right:0;
-      background:var(--white);flex-direction:column;
-      align-items:flex-start;gap:0;
-      border-bottom:1px solid var(--line);
-      max-height:0;overflow:hidden;transition:max-height .25s ease;
-    }
-    .nav-links.open{max-height:400px;}
-    .nav-links a{padding:16px 20px;width:100%;border-bottom:1px solid var(--line);}
-    .nav-links .nav-cta{margin:16px 20px;text-align:center;}
-    .nav-toggle{display:block;}
-  }
-
-  .btn-primary{
-    background:var(--ink);color:var(--white);
-    padding:14px 26px;border-radius:4px;font-weight:600;font-size:15px;
-    transition:background .15s, transform .15s;
-    display:inline-block;border:none;cursor:pointer;
-    font-family:'Inter',sans-serif;
-  }
-  .btn-primary:hover{background:var(--teal);transform:translateY(-1px);}
-  .btn-primary:disabled{opacity:.6;cursor:not-allowed;transform:none;}
-  .btn-secondary{
-    border:1px solid var(--line);color:var(--ink);
-    padding:14px 26px;border-radius:4px;font-weight:600;font-size:15px;
-    transition:border-color .15s;display:inline-block;
-  }
-  .btn-secondary:hover{border-color:var(--ink);}
-
-  /* PAGE HEADER */
-  .page-header{padding:72px 0 0 0;}
-  .page-header h1{font-size:46px;line-height:1.1;max-width:640px;margin-bottom:16px;}
-  .page-header p{font-size:17px;color:var(--slate);max-width:520px;}
-  @media (max-width:720px){.page-header h1{font-size:32px;}}
-
-  /* CONTACT LAYOUT */
-  .contact-grid{
-    display:grid;grid-template-columns:1.3fr 1fr;gap:56px;
-    align-items:start;
-  }
-  @media (max-width:900px){.contact-grid{grid-template-columns:1fr;gap:40px;}}
-
-  .form-card{
-    background:var(--white);border:1px solid var(--line);
-    border-radius:12px;padding:40px;
-  }
-  @media (max-width:560px){.form-card{padding:28px 22px;}}
-
-  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px;}
-  @media (max-width:560px){.field-row{grid-template-columns:1fr;}}
-  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:18px;}
-  .field label{font-size:13px;font-weight:600;color:var(--ink);}
-  .field input, .field select, .field textarea{
-    border:1px solid var(--line);border-radius:6px;
-    padding:12px 14px;font-size:15px;font-family:'Inter',sans-serif;
-    color:var(--charcoal);background:var(--paper);
-    transition:border-color .15s;
-  }
-  .field input:focus, .field select:focus, .field textarea:focus{
-    border-color:var(--teal);outline:none;
-  }
-  .field textarea{resize:vertical;min-height:120px;}
-  .form-note{font-size:12.5px;color:var(--slate);margin-top:14px;}
-
-  .form-success{
-    display:none;background:#EAF5F3;border:1px solid var(--teal);
-    border-radius:8px;padding:16px 18px;margin-bottom:22px;
-    font-size:14.5px;color:var(--ink);
-  }
-  .form-success.show{display:block;}
-
-  /* INFO PANEL */
-  .info-card{
-    background:var(--ink);color:var(--white);
-    border-radius:12px;padding:36px;margin-bottom:20px;
-  }
-  .info-card h3{color:var(--white);font-size:19px;margin-bottom:8px;}
-  .info-card p{color:rgba(255,255,255,0.65);font-size:14.5px;margin-bottom:20px;}
-  .info-row{
-    display:flex;align-items:flex-start;gap:12px;
-    padding:14px 0;border-top:1px solid rgba(255,255,255,0.1);
-  }
-  .info-row:first-of-type{border-top:none;}
-  .info-row svg{width:18px;height:18px;flex-shrink:0;color:var(--gold);margin-top:2px;}
-  .info-row-label{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:rgba(255,255,255,0.5);margin-bottom:3px;}
-  .info-row-value{font-size:14.5px;font-weight:500;}
-  .info-row a:hover{color:var(--gold);}
-
-  .booking-card{
-    background:var(--white);border:1px solid var(--line);
-    border-radius:12px;padding:32px;text-align:center;
-  }
-  .booking-card h3{font-size:17px;margin-bottom:8px;}
-  .booking-card p{font-size:14px;color:var(--slate);margin-bottom:20px;}
-
-  /* FOOTER (shared) */
-  footer{border-top:1px solid var(--line);padding:48px 0 32px;}
-  .footer-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:32px;margin-bottom:32px;}
-  .footer-col h4{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--slate);margin-bottom:14px;}
-  .footer-col a{display:block;font-size:14.5px;color:var(--ink);margin-bottom:8px;}
-  .footer-col a:hover{color:var(--teal);}
-  .footer-bottom{
-    font-size:13px;color:var(--slate);
-    display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
-    border-top:1px solid var(--line);padding-top:20px;
-  }
-
-  .test-banner{
-    background:var(--gold);color:var(--ink);text-align:center;
-    font-size:13px;font-weight:600;padding:8px 16px;
-  }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<div class="test-banner">TEST BUILD — placeholder content for review. Form is a design mockup only and does not send data yet.</div>
+<div class="test-banner">TEST BUILD — placeholder content for review. Not for public deployment.</div>
 
 <header>
   <div class="wrap">
     <nav>
-      <a href="index.html" class="brand">
-        <div class="brand-mark">
-          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-            <path d="M24 16 L32 8 L40 16" fill="none" stroke="#1F7A72" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <text x="32" y="46" text-anchor="middle" style="font-family:'Space Grotesk',sans-serif;font-weight:700;" font-size="26" fill="#10233D">AG</text>
-          </svg>
-        </div>
-        Apex Global Contact Solutions
+      <a href="index.html" class="brand " aria-label="Apex Global Contact Solutions — Home">
+        <span class="brand-mark"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs><linearGradient id="agg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16314F"/><stop offset="1" stop-color="#0B1A2E"/></linearGradient></defs>
+  <rect width="64" height="64" rx="15" fill="url(#agg)"/>
+  <path d="M20 21 L32 11 L44 21" fill="none" stroke="#2FA396" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="32" y="47" text-anchor="middle" font-family="Space Grotesk, Arial, sans-serif" font-weight="700" font-size="24" letter-spacing="-0.5" fill="#FFFFFF">AG</text>
+  <rect x="22" y="52" width="20" height="2.6" rx="1.3" fill="#B8935A"/>
+</svg></span>
+        <span class="brand-text"><span class="brand-name">Apex Global</span><span class="brand-sub">Contact Solutions</span></span>
       </a>
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
       <div class="nav-links" id="navLinks">
-        <a href="index.html#services">Services</a>
-        <a href="index.html#industries">Industries</a>
-        <a href="index.html#why-us">Why Us</a>
-        <a href="index.html#testimonials">Testimonials</a>
-        <a href="pricing.html">Pricing</a>
-        <a href="contact.html" class="active">Contact</a>
+        <a href="services.html">Services</a>
+        <a href="why-us.html">Why Us</a>
+        <a href="testimonials.html">Testimonials</a>
+        <a href="contact.html" class="active" aria-current="page">Contact</a>
         <a href="contact.html" class="nav-cta">Get a Free Consultation</a>
       </div>
     </nav>
   </div>
 </header>
 
-<section class="page-header">
-  <div class="wrap">
+<section class="page-hero" style="background-image:url('https://images.pexels.com/photos/8204315/pexels-photo-8204315.jpeg?auto=compress&cs=tinysrgb&w=2000');">
+  <div class="page-hero-overlay"></div>
+  <div class="wrap page-hero-inner">
+    
+    <span class="eyebrow">Contact</span>
     <h1>Let's talk about your customer experience.</h1>
     <p>Tell us a bit about your business and what you need support with. We'll get back to you within one business day.</p>
   </div>
@@ -233,43 +51,20 @@
 <section>
   <div class="wrap">
     <div class="contact-grid">
-
-      <!-- FORM -->
       <div class="form-card">
-        <div class="form-success" id="formSuccess">
-          Thanks — your message has been noted. This is a design preview, so nothing was actually sent yet.
-        </div>
-
+        <div class="form-success" id="formSuccess">Thanks — your message has been noted. This is a design preview, so nothing was actually sent yet.</div>
         <form id="contactForm">
           <div class="field-row">
-            <div class="field">
-              <label for="firstName">First name</label>
-              <input type="text" id="firstName" name="firstName" placeholder="Jane" required>
-            </div>
-            <div class="field">
-              <label for="lastName">Last name</label>
-              <input type="text" id="lastName" name="lastName" placeholder="Doe" required>
-            </div>
+            <div class="field"><label for="firstName">First name</label><input type="text" id="firstName" name="firstName" placeholder="Jane" required></div>
+            <div class="field"><label for="lastName">Last name</label><input type="text" id="lastName" name="lastName" placeholder="Doe" required></div>
           </div>
-
           <div class="field-row">
-            <div class="field">
-              <label for="email">Work email</label>
-              <input type="email" id="email" name="email" placeholder="jane@company.com" required>
-            </div>
-            <div class="field">
-              <label for="phone">Phone (optional)</label>
-              <input type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000">
-            </div>
+            <div class="field"><label for="email">Work email</label><input type="email" id="email" name="email" placeholder="jane@company.com" required></div>
+            <div class="field"><label for="phone">Phone (optional)</label><input type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000"></div>
           </div>
-
           <div class="field-row">
-            <div class="field">
-              <label for="company">Company</label>
-              <input type="text" id="company" name="company" placeholder="Company name" required>
-            </div>
-            <div class="field">
-              <label for="service">Service interested in</label>
+            <div class="field"><label for="company">Company</label><input type="text" id="company" name="company" placeholder="Company name" required></div>
+            <div class="field"><label for="service">Service interested in</label>
               <select id="service" name="service" required>
                 <option value="" selected disabled>Select a service</option>
                 <option>Customer Support</option>
@@ -278,59 +73,32 @@
                 <option>Lead Generation</option>
                 <option>Virtual Receptionist</option>
                 <option>Live Chat &amp; Email</option>
+                <option>Bookkeeping</option>
+                <option>Interpretation</option>
                 <option>Not sure yet</option>
               </select>
             </div>
           </div>
-
-          <div class="field">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" placeholder="Tell us about your team size, call volume, and what you're looking for..." required></textarea>
-          </div>
-
+          <div class="field"><label for="message">Message</label><textarea id="message" name="message" placeholder="Tell us about your team size, call volume, languages needed, and what you're looking for..." required></textarea></div>
           <button type="submit" class="btn-primary" id="submitBtn">Send Message</button>
           <p class="form-note">By submitting, you agree to be contacted by Apex Global Contact Solutions regarding your inquiry.</p>
         </form>
       </div>
-
-      <!-- INFO PANEL -->
       <div>
+        <div class="info-photo"><img src="https://images.pexels.com/photos/7709195/pexels-photo-7709195.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Apex agent ready to help" loading="lazy"></div>
         <div class="info-card">
           <h3>Direct contact</h3>
           <p>Prefer to reach out directly? Use the details below.</p>
-
-          <div class="info-row">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-            <div>
-              <div class="info-row-label">Email</div>
-              <a class="info-row-value" href="mailto:hello@apexglobalcontact.com">hello@apexglobalcontact.com</a>
-            </div>
-          </div>
-
-          <div class="info-row">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.4 2.1L8.1 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.9 2.2Z"/></svg>
-            <div>
-              <div class="info-row-label">Phone</div>
-              <div class="info-row-value">+1 (000) 000-0000</div>
-            </div>
-          </div>
-
-          <div class="info-row">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
-            <div>
-              <div class="info-row-label">Response time</div>
-              <div class="info-row-value">Within 1 business day</div>
-            </div>
-          </div>
+          <div class="info-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><div><div class="info-row-label">Email</div><a class="info-row-value" href="mailto:hello@apexglobalcontact.com">hello@apexglobalcontact.com</a></div></div>
+          <div class="info-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.4 2.1L8.1 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.9 2.2Z"/></svg><div><div class="info-row-label">Phone</div><div class="info-row-value">+1 (000) 000-0000</div></div></div>
+          <div class="info-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg><div><div class="info-row-label">Response time</div><div class="info-row-value">Within 1 business day</div></div></div>
         </div>
-
         <div class="booking-card">
           <h3>Prefer to talk it through?</h3>
           <p>Book a free 20-minute consultation directly on our calendar.</p>
           <a href="#" class="btn-secondary" id="bookingLink">Book a Call — Calendly link pending</a>
         </div>
       </div>
-
     </div>
   </div>
 </section>
@@ -338,23 +106,38 @@
 <footer>
   <div class="wrap">
     <div class="footer-grid">
+      <div class="footer-col footer-brand">
+        <a href="index.html" class="brand brand-footer" aria-label="Apex Global Contact Solutions — Home">
+        <span class="brand-mark"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs><linearGradient id="agg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16314F"/><stop offset="1" stop-color="#0B1A2E"/></linearGradient></defs>
+  <rect width="64" height="64" rx="15" fill="url(#agg)"/>
+  <path d="M20 21 L32 11 L44 21" fill="none" stroke="#2FA396" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="32" y="47" text-anchor="middle" font-family="Space Grotesk, Arial, sans-serif" font-weight="700" font-size="24" letter-spacing="-0.5" fill="#FFFFFF">AG</text>
+  <rect x="22" y="52" width="20" height="2.6" rx="1.3" fill="#B8935A"/>
+</svg></span>
+        <span class="brand-text"><span class="brand-name">Apex Global</span><span class="brand-sub">Contact Solutions</span></span>
+      </a>
+        <p>Multilingual customer contact, bookkeeping, and interpretation for growing businesses.</p>
+      </div>
       <div class="footer-col">
         <h4>Company</h4>
-        <a href="index.html#">About</a>
-        <a href="index.html#">Mission &amp; Values</a>
-        <a href="index.html#">Careers</a>
+        <a href="why-us.html">Why Us</a>
+        <a href="testimonials.html">Testimonials</a>
+        <a href="contact.html">Contact</a>
       </div>
       <div class="footer-col">
         <h4>Services</h4>
-        <a href="index.html#services">Customer Support</a>
-        <a href="index.html#services">Technical Support</a>
-        <a href="index.html#services">Lead Generation</a>
+        <a href="customer-support.html">Customer Support</a>
+        <a href="bookkeeping.html">Bookkeeping</a>
+        <a href="interpretation.html">Interpretation</a>
+        <a href="services.html">All services</a>
       </div>
       <div class="footer-col">
         <h4>Industries</h4>
-        <a href="index.html#industries">Healthcare</a>
-        <a href="index.html#industries">E-commerce</a>
-        <a href="index.html#industries">Finance</a>
+        <a href="healthcare.html">Healthcare</a>
+        <a href="ecommerce.html">E-commerce</a>
+        <a href="finance.html">Finance</a>
+        <a href="services.html#industries">All industries</a>
       </div>
       <div class="footer-col">
         <h4>Contact</h4>
@@ -364,27 +147,29 @@
     </div>
     <div class="footer-bottom">
       <span>&copy; 2026 Apex Global Contact Solutions LLC. Placeholder site for review.</span>
-      <span>Connecting businesses with exceptional customer experiences.</span>
+      <span>Photos: Pexels (free license).</span>
     </div>
   </div>
 </footer>
 
 <script>
-  document.getElementById('navToggle').addEventListener('click', function(){
-    document.getElementById('navLinks').classList.toggle('open');
-  });
+  (function(){
+    var t = document.getElementById('navToggle'), l = document.getElementById('navLinks');
+    t.addEventListener('click', function(){
+      var open = l.classList.toggle('open');
+      t.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  })();
 
   // Design-mockup only: no data is sent anywhere yet.
   // Wire this up later to Formspree, a backend endpoint, or similar.
   document.getElementById('contactForm').addEventListener('submit', function(e){
     e.preventDefault();
     var btn = document.getElementById('submitBtn');
-    btn.disabled = true;
-    btn.textContent = 'Sending...';
+    btn.disabled = true; btn.textContent = 'Sending...';
     setTimeout(function(){
       document.getElementById('formSuccess').classList.add('show');
-      btn.textContent = 'Send Message';
-      btn.disabled = false;
+      btn.textContent = 'Send Message'; btn.disabled = false;
       document.getElementById('contactForm').reset();
       document.getElementById('formSuccess').scrollIntoView({behavior:'smooth', block:'center'});
     }, 600);

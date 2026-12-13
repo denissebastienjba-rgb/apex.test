@@ -3,317 +3,34 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Apex Global Contact Solutions — 24/7 Bilingual Customer Support Outsourcing</title>
+<meta name="description" content="Multilingual customer support, bookkeeping, and interpretation in English, French, Spanish, and Haitian Creole, available 24/7.">
+<title>Apex Global Contact Solutions — Multilingual Customer Support, Bookkeeping & Interpretation</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --ink:#10233D;
-    --paper:#F4F6F5;
-    --gold:#B8935A;
-    --teal:#1F7A72;
-    --slate:#5B6472;
-    --charcoal:#1A2330;
-    --line:#DCE1E0;
-    --white:#FFFFFF;
-  }
-  *{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    background:var(--paper);
-    color:var(--charcoal);
-    font-family:'Inter',sans-serif;
-    font-size:16px;
-    line-height:1.6;
-  }
-  h1,h2,h3,.display{
-    font-family:'Space Grotesk',sans-serif;
-    color:var(--ink);
-    font-weight:600;
-    letter-spacing:-0.01em;
-  }
-  .mono{
-    font-family:'IBM Plex Mono',monospace;
-  }
-  a{color:inherit;text-decoration:none;}
-  img{max-width:100%;display:block;}
-  .wrap{max-width:1160px;margin:0 auto;padding:0 32px;}
-  section{padding:96px 0;}
-  @media (max-width:720px){
-    section{padding:64px 0;}
-    .wrap{padding:0 20px;}
-  }
-
-  /* Focus visibility */
-  a:focus-visible, button:focus-visible{outline:2px solid var(--teal);outline-offset:3px;}
-  @media (prefers-reduced-motion: reduce){
-    *{animation-duration:0.001ms !important; transition-duration:0.001ms !important;}
-  }
-
-  /* NAV */
-  header{
-    position:sticky;top:0;z-index:50;
-    background:rgba(244,246,245,0.92);
-    backdrop-filter:blur(8px);
-    border-bottom:1px solid var(--line);
-  }
-  nav{
-    display:flex;align-items:center;justify-content:space-between;
-    padding:18px 0;
-  }
-  .brand{
-    display:flex;align-items:center;gap:10px;
-    font-family:'Space Grotesk',sans-serif;
-    font-weight:700;font-size:18px;color:var(--ink);
-  }
-  .brand-mark{
-    display:flex;align-items:center;justify-content:center;
-    width:34px;height:34px;flex-shrink:0;
-  }
-  .brand-mark svg{width:100%;height:100%;display:block;}
-  .nav-links{display:flex;gap:32px;align-items:center;}
-  .nav-links a{font-size:14px;font-weight:500;color:var(--slate);transition:color .15s;}
-  .nav-links a:hover{color:var(--ink);}
-  .nav-cta{
-    background:var(--ink);color:var(--white)!important;
-    padding:10px 20px;border-radius:4px;font-size:14px;font-weight:600;
-    transition:background .15s;
-  }
-  .nav-cta:hover{background:var(--teal);}
-  .nav-toggle{display:none;background:none;border:none;cursor:pointer;color:var(--ink);}
-  @media (max-width:860px){
-    .nav-links{
-      position:absolute;top:100%;left:0;right:0;
-      background:var(--white);flex-direction:column;
-      align-items:flex-start;gap:0;
-      border-bottom:1px solid var(--line);
-      max-height:0;overflow:hidden;transition:max-height .25s ease;
-    }
-    .nav-links.open{max-height:400px;}
-    .nav-links a{padding:16px 20px;width:100%;border-bottom:1px solid var(--line);}
-    .nav-links .nav-cta{margin:16px 20px;text-align:center;}
-    .nav-toggle{display:block;}
-  }
-
-  /* HERO */
-  .hero{padding:88px 0 0 0;}
-  .hero h1{
-    font-size:56px;line-height:1.05;max-width:820px;
-    margin-bottom:22px;
-  }
-  .hero h1 em{color:var(--teal);font-style:normal;}
-  .hero p.lead{
-    font-size:18px;color:var(--slate);max-width:520px;margin-bottom:32px;
-  }
-  @media (max-width:720px){
-    .hero h1{font-size:36px;}
-  }
-  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:64px;}
-  .btn-primary{
-    background:var(--ink);color:var(--white);
-    padding:14px 26px;border-radius:4px;font-weight:600;font-size:15px;
-    transition:background .15s, transform .15s;
-    display:inline-block;
-  }
-  .btn-primary:hover{background:var(--teal);transform:translateY(-1px);}
-  .btn-secondary{
-    border:1px solid var(--line);color:var(--ink);
-    padding:14px 26px;border-radius:4px;font-weight:600;font-size:15px;
-    transition:border-color .15s;
-  }
-  .btn-secondary:hover{border-color:var(--ink);}
-
-  /* SIGNATURE: Global coverage strip */
-  .coverage{
-    background:var(--ink);
-    border-radius:10px;
-    padding:0;
-    overflow:hidden;
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-  }
-  @media (max-width:860px){
-    .coverage{grid-template-columns:repeat(2,1fr);}
-  }
-  .coverage-cell{
-    padding:26px 24px;
-    border-right:1px solid rgba(255,255,255,0.1);
-    border-bottom:1px solid rgba(255,255,255,0.1);
-  }
-  .coverage-cell:last-child{border-right:none;}
-  .coverage-region{
-    font-size:11px;letter-spacing:.06em;text-transform:uppercase;
-    color:rgba(255,255,255,0.55);margin-bottom:10px;
-    display:flex;align-items:center;gap:6px;
-  }
-  .coverage-region .dot{
-    width:6px;height:6px;border-radius:50%;background:#4ADE80;
-    box-shadow:0 0 0 0 rgba(74,222,128,.5);
-    animation:pulse2 2s infinite;
-  }
-  @keyframes pulse2{
-    0%{box-shadow:0 0 0 0 rgba(74,222,128,.45);}
-    70%{box-shadow:0 0 0 6px rgba(74,222,128,0);}
-    100%{box-shadow:0 0 0 0 rgba(74,222,128,0);}
-  }
-  .coverage-time{
-    font-family:'IBM Plex Mono',monospace;
-    font-size:26px;color:var(--white);font-weight:500;
-  }
-  .coverage-lang{
-    font-size:12px;color:rgba(255,255,255,0.5);margin-top:6px;
-  }
-
-  /* SECTION HEADERS */
-  .section-head{max-width:600px;margin-bottom:48px;}
-  .section-head h2{font-size:40px;margin-bottom:12px;}
-  .section-head p{color:var(--slate);font-size:16px;}
-
-  /* SERVICES */
-  .services-grid{
-    display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
-    background:var(--line);border:1px solid var(--line);
-  }
-  @media (max-width:860px){.services-grid{grid-template-columns:repeat(2,1fr);}}
-  @media (max-width:560px){.services-grid{grid-template-columns:1fr;}}
-  .service-card{
-    background:var(--white);padding:32px 28px;
-    transition:background .15s;
-    display:block;
-  }
-  .service-card:hover{background:#FBFAF7;}
-  .service-card:hover .card-link{color:var(--teal);}
-  .service-card h3{font-size:19px;margin-bottom:10px;}
-  .service-card p{color:var(--slate);font-size:14.5px;margin-bottom:14px;}
-  .card-link{
-    font-size:13.5px;font-weight:600;color:var(--ink);
-    transition:color .15s;
-  }
-
-  /* INDUSTRIES */
-  .industries-row{
-    display:flex;flex-wrap:wrap;gap:12px;
-  }
-  .industry-chip{
-    border:1px solid var(--line);background:var(--white);
-    padding:14px 22px;border-radius:100px;
-    font-size:14.5px;font-weight:500;color:var(--ink);
-    display:flex;align-items:center;gap:10px;
-    transition:border-color .15s, color .15s;
-  }
-  .industry-chip:hover{border-color:var(--teal);color:var(--teal);}
-  .industry-chip svg{
-    width:18px;height:18px;flex-shrink:0;color:var(--teal);
-  }
-
-  /* WHY US - stats */
-  .why-section{background:var(--ink);color:var(--white);}
-  .why-section .section-head h2, .why-section .section-head p{color:var(--white);}
-  .why-section .section-head p{color:rgba(255,255,255,0.6);}
-  .stats-grid{
-    display:grid;grid-template-columns:repeat(4,1fr);gap:32px;
-  }
-  @media (max-width:860px){.stats-grid{grid-template-columns:repeat(2,1fr);gap:40px 24px;}}
-  .stat-num{
-    font-family:'IBM Plex Mono',monospace;font-size:40px;color:var(--white);
-    margin-bottom:8px;
-  }
-  .stat-label{font-size:14px;color:rgba(255,255,255,0.65);}
-
-  /* TESTIMONIALS */
-  .testimonials-note{
-    display:inline-block;font-size:12px;color:var(--gold);
-    background:rgba(184,147,90,0.1);border:1px solid rgba(184,147,90,0.3);
-    padding:4px 10px;border-radius:100px;margin-bottom:20px;
-  }
-  .testimonials-grid{
-    display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
-  }
-  @media (max-width:900px){.testimonials-grid{grid-template-columns:1fr;}}
-  .testimonial-card{
-    background:var(--white);border:1px solid var(--line);
-    border-radius:12px;padding:32px;
-    display:flex;flex-direction:column;
-  }
-  .testimonial-stat{
-    font-family:'IBM Plex Mono',monospace;font-size:26px;color:var(--teal);
-    margin-bottom:14px;
-  }
-  .testimonial-quote{
-    font-size:15px;color:var(--charcoal);line-height:1.6;
-    margin-bottom:24px;flex-grow:1;
-  }
-  .testimonial-author{
-    display:flex;align-items:center;gap:12px;
-    border-top:1px solid var(--line);padding-top:18px;
-  }
-  .author-avatar{
-    width:38px;height:38px;border-radius:50%;
-    background:var(--ink);color:var(--white);
-    display:flex;align-items:center;justify-content:center;
-    font-size:13px;font-weight:600;flex-shrink:0;
-  }
-  .author-name{font-size:14px;font-weight:600;color:var(--ink);}
-  .author-role{font-size:12.5px;color:var(--slate);}
-
-  /* CTA BAND */
-  .cta-band{
-    background:linear-gradient(120deg,var(--teal),var(--ink));
-    border-radius:14px;padding:56px 48px;
-    display:flex;align-items:center;justify-content:space-between;
-    gap:32px;flex-wrap:wrap;color:var(--white);
-  }
-  .cta-band h2{color:var(--white);font-size:30px;max-width:420px;}
-  .cta-band .btn-primary{background:var(--white);color:var(--ink);}
-  .cta-band .btn-primary:hover{background:var(--gold);color:var(--white);}
-
-  /* FOOTER */
-  footer{border-top:1px solid var(--line);padding:48px 0 32px;}
-  .footer-grid{
-    display:flex;justify-content:space-between;flex-wrap:wrap;gap:32px;margin-bottom:32px;
-  }
-  .footer-col h4{
-    font-size:12px;text-transform:uppercase;letter-spacing:.06em;
-    color:var(--slate);margin-bottom:14px;
-  }
-  .footer-col a{display:block;font-size:14.5px;color:var(--ink);margin-bottom:8px;}
-  .footer-col a:hover{color:var(--teal);}
-  .footer-bottom{
-    font-size:13px;color:var(--slate);
-    display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;
-    border-top:1px solid var(--line);padding-top:20px;
-  }
-
-  .test-banner{
-    background:var(--gold);color:var(--ink);text-align:center;
-    font-size:13px;font-weight:600;padding:8px 16px;
-  }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-
 <div class="test-banner">TEST BUILD — placeholder content for review. Not for public deployment.</div>
 
 <header>
   <div class="wrap">
     <nav>
-      <div class="brand">
-        <div class="brand-mark">
-          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
-            <path d="M24 16 L32 8 L40 16" fill="none" stroke="#1F7A72" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <text x="32" y="46" text-anchor="middle" style="font-family:'Space Grotesk',sans-serif;font-weight:700;" font-size="26" fill="#10233D">AG</text>
-          </svg>
-        </div>
-        Apex Global Contact Solutions
-      </div>
-      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">☰</button>
+      <a href="index.html" class="brand " aria-label="Apex Global Contact Solutions — Home">
+        <span class="brand-mark"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs><linearGradient id="agg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16314F"/><stop offset="1" stop-color="#0B1A2E"/></linearGradient></defs>
+  <rect width="64" height="64" rx="15" fill="url(#agg)"/>
+  <path d="M20 21 L32 11 L44 21" fill="none" stroke="#2FA396" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="32" y="47" text-anchor="middle" font-family="Space Grotesk, Arial, sans-serif" font-weight="700" font-size="24" letter-spacing="-0.5" fill="#FFFFFF">AG</text>
+  <rect x="22" y="52" width="20" height="2.6" rx="1.3" fill="#B8935A"/>
+</svg></span>
+        <span class="brand-text"><span class="brand-name">Apex Global</span><span class="brand-sub">Contact Solutions</span></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
       <div class="nav-links" id="navLinks">
-        <a href="#services">Services</a>
-        <a href="#industries">Industries</a>
-        <a href="#why-us">Why Us</a>
-        <a href="#testimonials">Testimonials</a>
-        <a href="pricing.html">Pricing</a>
+        <a href="services.html">Services</a>
+        <a href="why-us.html">Why Us</a>
+        <a href="testimonials.html">Testimonials</a>
         <a href="contact.html">Contact</a>
         <a href="contact.html" class="nav-cta">Get a Free Consultation</a>
       </div>
@@ -321,175 +38,68 @@
   </div>
 </header>
 
-<section class="hero">
-  <div class="wrap">
-    <h1>Your customers, answered<br><em>in their language,</em> around the clock.</h1>
-    <p class="lead">Apex Global Contact Solutions delivers inbound, outbound, and technical support for growing businesses, staffed by bilingual agents, available 24/7.</p>
-    <div class="hero-ctas">
-      <a href="contact.html" class="btn-primary">Get a Free Consultation</a>
-      <a href="#services" class="btn-secondary">View Services</a>
+<section class="home-hero">
+  <div class="wrap home-hero-grid">
+    <div class="home-hero-text">
+      <span class="eyebrow">English &middot; Français &middot; Español &middot; Kreyòl</span>
+      <h1>Your customers, answered <em>in their language,</em> around the clock.</h1>
+      <p class="lead">Apex Global Contact Solutions delivers customer support, technical support, bookkeeping, and interpretation for growing businesses, staffed by multilingual agents, available 24/7.</p>
+      <div class="hero-ctas">
+        <a href="contact.html" class="btn-primary">Get a Free Consultation</a>
+        <a href="services.html" class="btn-secondary">View Services</a>
+      </div>
     </div>
-
-    <div class="coverage" id="coverage">
-      <div class="coverage-cell">
-        <div class="coverage-region"><span class="dot"></span>New York, US</div>
-        <div class="coverage-time mono" data-tz="America/New_York">--:--</div>
-        <div class="coverage-lang">English &middot; Spanish</div>
-      </div>
-      <div class="coverage-cell">
-        <div class="coverage-region"><span class="dot"></span>Paris, FR</div>
-        <div class="coverage-time mono" data-tz="Europe/Paris">--:--</div>
-        <div class="coverage-lang">French &middot; English</div>
-      </div>
-      <div class="coverage-cell">
-        <div class="coverage-region"><span class="dot"></span>Mexico City, MX</div>
-        <div class="coverage-time mono" data-tz="America/Mexico_City">--:--</div>
-        <div class="coverage-lang">Spanish &middot; English</div>
-      </div>
-      <div class="coverage-cell">
-        <div class="coverage-region"><span class="dot"></span>Manila, PH</div>
-        <div class="coverage-time mono" data-tz="Asia/Manila">--:--</div>
-        <div class="coverage-lang">English &middot; Filipino</div>
-      </div>
+    <div class="home-hero-photo">
+      <img src="https://images.pexels.com/photos/7682211/pexels-photo-7682211.jpeg?auto=compress&cs=tinysrgb&w=1400" alt="Smiling Apex support agent wearing a headset">
+      <div class="hero-badge"><span class="dot"></span> Agents online now</div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="coverage">
+      <div class="coverage-cell"><div class="coverage-region"><span class="dot"></span>New York, US</div><div class="coverage-time" data-tz="America/New_York">--:--</div><div class="coverage-lang">English &middot; Spanish &middot; Creole</div></div>
+      <div class="coverage-cell"><div class="coverage-region"><span class="dot"></span>Paris, FR</div><div class="coverage-time" data-tz="Europe/Paris">--:--</div><div class="coverage-lang">French &middot; English</div></div>
+      <div class="coverage-cell"><div class="coverage-region"><span class="dot"></span>Mexico City, MX</div><div class="coverage-time" data-tz="America/Mexico_City">--:--</div><div class="coverage-lang">Spanish &middot; English</div></div>
+      <div class="coverage-cell"><div class="coverage-region"><span class="dot"></span>Port-au-Prince, HT</div><div class="coverage-time" data-tz="America/Port-au-Prince">--:--</div><div class="coverage-lang">Creole &middot; French</div></div>
     </div>
   </div>
 </section>
 
-<section id="services">
+<section>
   <div class="wrap">
     <div class="section-head">
-      <h2>Services</h2>
-      <p>Six core services covering the full customer contact lifecycle &mdash; from first ring to closed ticket.</p>
+      <h2>Explore Apex</h2>
+      <p>Everything you need to hand off customer contact, back-office bookkeeping, and multilingual communication.</p>
     </div>
-    <div class="services-grid">
-      <a href="customer-support.html" class="service-card">
-        <h3>Customer Support</h3>
-        <p>Live phone, chat, and email support handled by trained agents representing your brand.</p>
-        <span class="card-link">Learn more &rarr;</span>
+    <div class="explore-grid">
+      <a href="services.html" class="explore-card">
+        <img src="https://images.pexels.com/photos/8867476/pexels-photo-8867476.jpeg?auto=compress&cs=tinysrgb&w=900" alt="" loading="lazy">
+        <div class="explore-overlay"></div>
+        <div class="explore-body"><h3>Services &amp; Industries</h3><p>Customer support, bookkeeping, interpretation, and more, tailored to your sector.</p><span class="card-link">Explore <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
       </a>
-      <a href="technical-support.html" class="service-card">
-        <h3>Technical Support</h3>
-        <p>Tier 1 &amp; 2 troubleshooting, ticket escalation, and product walkthroughs.</p>
-        <span class="card-link">Learn more &rarr;</span>
+      <a href="why-us.html" class="explore-card">
+        <img src="https://images.pexels.com/photos/7792836/pexels-photo-7792836.jpeg?auto=compress&cs=tinysrgb&w=900" alt="" loading="lazy">
+        <div class="explore-overlay"></div>
+        <div class="explore-body"><h3>Why Us</h3><p>24/7 availability, multilingual agents, and the metrics that matter.</p><span class="card-link">Explore <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
       </a>
-      <a href="appointment-setting.html" class="service-card">
-        <h3>Appointment Setting</h3>
-        <p>Calendar management and confirmations that keep your sales pipeline moving.</p>
-        <span class="card-link">Learn more &rarr;</span>
+      <a href="testimonials.html" class="explore-card">
+        <img src="https://images.pexels.com/photos/7693159/pexels-photo-7693159.jpeg?auto=compress&cs=tinysrgb&w=900" alt="" loading="lazy">
+        <div class="explore-overlay"></div>
+        <div class="explore-body"><h3>Testimonials</h3><p>See how businesses use Apex to answer every customer.</p><span class="card-link">Explore <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
       </a>
-      <a href="lead-generation.html" class="service-card">
-        <h3>Lead Generation</h3>
-        <p>Outbound calling and qualification campaigns built around your ideal customer profile.</p>
-        <span class="card-link">Learn more &rarr;</span>
-      </a>
-      <a href="virtual-receptionist.html" class="service-card">
-        <h3>Virtual Receptionist</h3>
-        <p>Professional call answering and routing so no client interaction goes missed.</p>
-        <span class="card-link">Learn more &rarr;</span>
-      </a>
-      <a href="live-chat-email.html" class="service-card">
-        <h3>Live Chat &amp; Email</h3>
-        <p>Real-time chat coverage and email support across your website and helpdesk.</p>
-        <span class="card-link">Learn more &rarr;</span>
+      <a href="contact.html" class="explore-card">
+        <img src="https://images.pexels.com/photos/8204315/pexels-photo-8204315.jpeg?auto=compress&cs=tinysrgb&w=900" alt="" loading="lazy">
+        <div class="explore-overlay"></div>
+        <div class="explore-body"><h3>Contact</h3><p>Tell us what you need. We reply within one business day.</p><span class="card-link">Explore <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
       </a>
     </div>
   </div>
 </section>
 
-<section id="industries" style="padding-top:0;">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Industries</h2>
-      <p>Sector-specific training so agents speak your customers' language, not a generic script.</p>
-    </div>
-    <div class="industries-row">
-      <a href="healthcare.html" class="industry-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v6M9 6h6"/><rect x="4" y="9" width="16" height="12" rx="2"/><path d="M9 21v-4a3 3 0 0 1 6 0v4"/></svg> Healthcare</a>
-      <a href="ecommerce.html" class="industry-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9.5" cy="19.5" r="1.5"/><circle cx="17.5" cy="19.5" r="1.5"/></svg> E-commerce</a>
-      <a href="insurance.html" class="industry-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 5 3.5 7.9 8 9 4.5-1.1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg> Insurance</a>
-      <a href="real-estate.html" class="industry-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg> Real Estate</a>
-      <a href="finance.html" class="industry-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5a2.5 2.5 0 0 1 2.5-1h.5a2 2 0 1 1 0 4h-1a2 2 0 1 0 0 4h.5a2.5 2.5 0 0 0 2.5-1"/></svg> Finance</a>
-      <a href="education.html" class="industry-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9 12 4l10 5-10 5z"/><path d="M6 11.5V17c0 1.5 2.5 3 6 3s6-1.5 6-3v-5.5"/><path d="M22 9v6"/></svg> Education</a>
-    </div>
-  </div>
-</section>
-
-<section id="why-us" class="why-section">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Built for reliability at scale</h2>
-      <p>The metrics that matter when you're handing over your customer relationships.</p>
-    </div>
-    <div class="stats-grid">
-      <div>
-        <div class="stat-num">24/7</div>
-        <div class="stat-label">Availability, every day of the year</div>
-      </div>
-      <div>
-        <div class="stat-num">3</div>
-        <div class="stat-label">Languages per agent &mdash; EN / FR / ES</div>
-      </div>
-      <div>
-        <div class="stat-num">&lt;30s</div>
-        <div class="stat-label">Average call response time</div>
-      </div>
-      <div>
-        <div class="stat-num">ISO</div>
-        <div class="stat-label">Aligned data security practices</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="testimonials">
-  <div class="wrap">
-    <div class="section-head">
-      <span class="testimonials-note">Example content — replace with real client quotes</span>
-      <h2>What clients say</h2>
-      <p>Placeholder testimonials showing the format we'll use once early client feedback comes in.</p>
-    </div>
-    <div class="testimonials-grid">
-      <div class="testimonial-card">
-        <div class="testimonial-stat">&minus;42%</div>
-        <p class="testimonial-quote">"Apex took over our support inbox and cut our average response time almost in half within the first month. Our customers noticed immediately."</p>
-        <div class="testimonial-author">
-          <div class="author-avatar">JR</div>
-          <div>
-            <div class="author-name">Jordan Reyes</div>
-            <div class="author-role">Head of Ops, E-commerce brand</div>
-          </div>
-        </div>
-      </div>
-      <div class="testimonial-card">
-        <div class="testimonial-stat">24/7</div>
-        <p class="testimonial-quote">"We finally have coverage across time zones without hiring three shifts ourselves. Bilingual support was the deciding factor for us."</p>
-        <div class="testimonial-author">
-          <div class="author-avatar">ML</div>
-          <div>
-            <div class="author-name">Marie Lefevre</div>
-            <div class="author-role">Founder, Healthcare startup</div>
-          </div>
-        </div>
-      </div>
-      <div class="testimonial-card">
-        <div class="testimonial-stat">+30%</div>
-        <p class="testimonial-quote">"Appointment setting through Apex increased our booked consultations by nearly a third. Onboarding was fast and communication has been clear throughout."</p>
-        <div class="testimonial-author">
-          <div class="author-avatar">DK</div>
-          <div>
-            <div class="author-name">David Kim</div>
-            <div class="author-role">Sales Director, Real Estate group</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="contact">
+<section class="cta-section">
   <div class="wrap">
     <div class="cta-band">
       <h2>Ready to hand off your customer support?</h2>
-      <a href="contact.html" class="btn-primary">Get a Free Consultation</a>
+      <a href="contact.html" class="btn-primary btn-light">Get a Free Consultation</a>
     </div>
   </div>
 </section>
@@ -497,23 +107,38 @@
 <footer>
   <div class="wrap">
     <div class="footer-grid">
+      <div class="footer-col footer-brand">
+        <a href="index.html" class="brand brand-footer" aria-label="Apex Global Contact Solutions — Home">
+        <span class="brand-mark"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs><linearGradient id="agg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16314F"/><stop offset="1" stop-color="#0B1A2E"/></linearGradient></defs>
+  <rect width="64" height="64" rx="15" fill="url(#agg)"/>
+  <path d="M20 21 L32 11 L44 21" fill="none" stroke="#2FA396" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="32" y="47" text-anchor="middle" font-family="Space Grotesk, Arial, sans-serif" font-weight="700" font-size="24" letter-spacing="-0.5" fill="#FFFFFF">AG</text>
+  <rect x="22" y="52" width="20" height="2.6" rx="1.3" fill="#B8935A"/>
+</svg></span>
+        <span class="brand-text"><span class="brand-name">Apex Global</span><span class="brand-sub">Contact Solutions</span></span>
+      </a>
+        <p>Multilingual customer contact, bookkeeping, and interpretation for growing businesses.</p>
+      </div>
       <div class="footer-col">
         <h4>Company</h4>
-        <a href="#">About</a>
-        <a href="#">Mission &amp; Values</a>
-        <a href="#">Careers</a>
+        <a href="why-us.html">Why Us</a>
+        <a href="testimonials.html">Testimonials</a>
+        <a href="contact.html">Contact</a>
       </div>
       <div class="footer-col">
         <h4>Services</h4>
-        <a href="#services">Customer Support</a>
-        <a href="#services">Technical Support</a>
-        <a href="#services">Lead Generation</a>
+        <a href="customer-support.html">Customer Support</a>
+        <a href="bookkeeping.html">Bookkeeping</a>
+        <a href="interpretation.html">Interpretation</a>
+        <a href="services.html">All services</a>
       </div>
       <div class="footer-col">
         <h4>Industries</h4>
-        <a href="#industries">Healthcare</a>
-        <a href="#industries">E-commerce</a>
-        <a href="#industries">Finance</a>
+        <a href="healthcare.html">Healthcare</a>
+        <a href="ecommerce.html">E-commerce</a>
+        <a href="finance.html">Finance</a>
+        <a href="services.html#industries">All industries</a>
       </div>
       <div class="footer-col">
         <h4>Contact</h4>
@@ -523,32 +148,28 @@
     </div>
     <div class="footer-bottom">
       <span>&copy; 2026 Apex Global Contact Solutions LLC. Placeholder site for review.</span>
-      <span>Connecting businesses with exceptional customer experiences.</span>
+      <span>Photos: Pexels (free license).</span>
     </div>
   </div>
 </footer>
 
 <script>
-  // Mobile nav toggle
-  document.getElementById('navToggle').addEventListener('click', function(){
-    document.getElementById('navLinks').classList.toggle('open');
-  });
+  (function(){
+    var t = document.getElementById('navToggle'), l = document.getElementById('navLinks');
+    t.addEventListener('click', function(){
+      var open = l.classList.toggle('open');
+      t.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+  })();
 
-  // Live timezone clocks — signature element
   function updateClocks(){
     document.querySelectorAll('.coverage-time').forEach(function(el){
-      var tz = el.getAttribute('data-tz');
       try{
-        var now = new Date();
-        var options = { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: tz };
-        el.textContent = new Intl.DateTimeFormat('en-GB', options).format(now);
-      }catch(e){
-        el.textContent = '--:--';
-      }
+        el.textContent = new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false,timeZone:el.getAttribute('data-tz')}).format(new Date());
+      }catch(e){ el.textContent='--:--'; }
     });
   }
-  updateClocks();
-  setInterval(updateClocks, 1000 * 15);
+  updateClocks(); setInterval(updateClocks, 15000);
 </script>
 
 </body>
